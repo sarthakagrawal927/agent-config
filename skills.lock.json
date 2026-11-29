@@ -9,6 +9,23 @@
     "devin": {
       "dir": "~/.config/devin/skills",
       "partial": true
+    },
+    "cursor": {
+      "dir": "~/.cursor/skills",
+      "partial": true
+    },
+    "openclaw": "~/.openclaw/skills",
+    "archive-email-manager": "~/Desktop/fleet-archive/email-manager/.agents/skills",
+    "archive-motion": "~/Desktop/fleet/motion/.agents/skills",
+    "archive-email-manager-claude": "~/Desktop/fleet-archive/email-manager/.claude/skills",
+    "archive-motion-claude": "~/Desktop/fleet/motion/.claude/skills",
+    "grok": {
+      "dir": "~/.grok/skills",
+      "partial": true
+    },
+    "gemini": {
+      "dir": "~/.gemini/skills",
+      "partial": true
     }
   },
   "ignore": {
@@ -32,11 +49,15 @@
       "name": "cloudflare",
       "type": "git-pinned",
       "url": "https://github.com/cloudflare/skills.git",
-      "commit": "41e0d19858946d18af9ee2c2feebbe2e11d829ff",
+      "commit": "be9f5e1e940fcf8567ff723cc03b8a8448c4082f",
       "path": "skills/cloudflare",
       "targets": [
         "agents",
-        "claude"
+        "claude",
+        "openclaw",
+        "devin",
+        "grok",
+        "cursor"
       ]
     },
     {
@@ -47,7 +68,11 @@
       "path": "skills/durable-objects",
       "targets": [
         "agents",
-        "claude"
+        "claude",
+        "openclaw",
+        "devin",
+        "grok",
+        "cursor"
       ]
     },
     {
@@ -58,51 +83,69 @@
       "path": "skills/web-perf",
       "targets": [
         "agents",
-        "claude"
+        "claude",
+        "openclaw",
+        "devin",
+        "grok",
+        "cursor"
       ]
     },
     {
       "name": "workers-best-practices",
       "type": "git-pinned",
       "url": "https://github.com/cloudflare/skills.git",
-      "commit": "41e0d19858946d18af9ee2c2feebbe2e11d829ff",
+      "commit": "cf56dd4c544917ca6692a475b65a181f2845d557",
       "path": "skills/workers-best-practices",
       "targets": [
         "agents",
-        "claude"
+        "claude",
+        "openclaw",
+        "devin",
+        "grok",
+        "cursor"
       ]
     },
     {
       "name": "wrangler",
       "type": "git-pinned",
       "url": "https://github.com/cloudflare/skills.git",
-      "commit": "41e0d19858946d18af9ee2c2feebbe2e11d829ff",
+      "commit": "cf56dd4c544917ca6692a475b65a181f2845d557",
       "path": "skills/wrangler",
       "targets": [
         "agents",
-        "claude"
+        "claude",
+        "openclaw",
+        "devin",
+        "grok",
+        "cursor"
       ]
     },
     {
       "name": "brag",
       "type": "git-pinned",
       "url": "https://github.com/latent-spaces/brag.git",
-      "commit": "7079945d391573edebe48fdc0a23b39c4b4e8726",
+      "commit": "069432cac935ed1895859df201c31436c07fb74e",
       "path": "skills/brag",
       "targets": [
         "agents",
-        "claude"
+        "claude",
+        "openclaw",
+        "devin",
+        "grok"
       ]
     },
     {
       "name": "brag-slim",
       "type": "git-pinned",
       "url": "https://github.com/latent-spaces/brag.git",
-      "commit": "fd7de7e418334876b3ea4e9258231a66a2c2a38d",
+      "commit": "069432cac935ed1895859df201c31436c07fb74e",
       "path": "skills/brag-slim",
       "targets": [
         "agents",
-        "claude"
+        "claude",
+        "openclaw",
+        "devin",
+        "grok"
       ]
     },
     {
@@ -113,7 +156,10 @@
       "path": "skills/better-typography",
       "targets": [
         "agents",
-        "claude"
+        "claude",
+        "openclaw",
+        "devin",
+        "grok"
       ]
     },
     {
@@ -124,22 +170,29 @@
       "path": "skills/better-ui",
       "targets": [
         "agents",
-        "claude"
+        "claude",
+        "openclaw",
+        "devin",
+        "grok"
       ]
     },
     {
       "name": "humanizer",
       "type": "git-pinned",
       "url": "https://github.com/blader/humanizer.git",
-      "commit": "225a6f39ac85f76ee48dbad772ea4abe4ed6c9d8",
+      "commit": "8c307f367c91bd974002f10f2be2965d642c13df",
       "path": ".",
       "targets": [
         "agents",
-        "claude"
+        "claude",
+        "openclaw",
+        "devin",
+        "grok"
       ],
       "overrides": {
         "disable-model-invocation": true
-      }
+      },
+      "codexExplicitOnly": true
     },
     {
       "name": "sentry-cli",
@@ -186,7 +239,11 @@
       "targets": [
         "claude",
         "fleet-agents",
-        "fleet-claude"
+        "fleet-claude",
+        "archive-email-manager",
+        "archive-motion",
+        "archive-email-manager-claude",
+        "archive-motion-claude"
       ],
       "note": "Tag skill-v4.0.2 (npm impeccable@3.3.1 installs this skill version per saas-maker tooling/config/design-workflow.json). Patch keeps the owner edits: installer frontmatter, disable-model-invocation, Codex critique gate, Persuade comprehension checks."
     },
@@ -218,7 +275,10 @@
       "branch": "main",
       "path": "tooling/skills/analyze-storage",
       "targets": [
-        "fleet-agents"
+        "fleet-agents",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion"
       ]
     },
     {
@@ -237,8 +297,13 @@
       "url": "https://github.com/sass-maker/saas-maker.git",
       "branch": "main",
       "path": "tooling/skills/call-teammate",
+      "patch": "patches/call-teammate-models.patch",
       "targets": [
-        "fleet-agents"
+        "fleet-agents",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion",
+        "devin"
       ]
     },
     {
@@ -248,7 +313,10 @@
       "branch": "main",
       "path": "tooling/skills/clarity-fleet-health",
       "targets": [
-        "fleet-agents"
+        "fleet-agents",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion"
       ]
     },
     {
@@ -258,7 +326,10 @@
       "branch": "main",
       "path": "tooling/skills/code-cleanup",
       "targets": [
-        "fleet-agents"
+        "fleet-agents",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion"
       ]
     },
     {
@@ -270,7 +341,10 @@
       "targets": [
         "agents",
         "claude",
-        "fleet-agents"
+        "fleet-agents",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion"
       ]
     },
     {
@@ -280,7 +354,10 @@
       "branch": "main",
       "path": "tooling/skills/fleet-deploy-parity",
       "targets": [
-        "fleet-agents"
+        "fleet-agents",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion"
       ]
     },
     {
@@ -290,7 +367,11 @@
       "branch": "main",
       "path": "tooling/skills/fleet-ops",
       "targets": [
-        "fleet-agents"
+        "fleet-agents",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion",
+        "devin"
       ]
     },
     {
@@ -321,7 +402,10 @@
       "branch": "main",
       "path": "tooling/skills/local-ports-cleanup",
       "targets": [
-        "fleet-agents"
+        "fleet-agents",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion"
       ]
     },
     {
@@ -341,7 +425,10 @@
       "branch": "main",
       "path": "tooling/skills/media-acquisition",
       "targets": [
-        "fleet-agents"
+        "fleet-agents",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion"
       ]
     },
     {
@@ -351,7 +438,10 @@
       "branch": "main",
       "path": "tooling/skills/mobile-task-control",
       "targets": [
-        "fleet-agents"
+        "fleet-agents",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion"
       ]
     },
     {
@@ -363,7 +453,14 @@
       "targets": [
         "claude",
         "fleet-agents",
-        "fleet-claude"
+        "fleet-claude",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion",
+        "archive-email-manager-claude",
+        "archive-motion-claude",
+        "devin",
+        "grok"
       ]
     },
     {
@@ -384,7 +481,10 @@
       "branch": "main",
       "path": "tooling/skills/seo-research",
       "targets": [
-        "fleet-agents"
+        "fleet-agents",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion"
       ]
     },
     {
@@ -394,7 +494,10 @@
       "branch": "main",
       "path": "tooling/skills/site-health",
       "targets": [
-        "fleet-agents"
+        "fleet-agents",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion"
       ]
     },
     {
@@ -414,7 +517,11 @@
       "branch": "main",
       "path": "tooling/skills/spec-driven",
       "targets": [
-        "fleet-agents"
+        "fleet-agents",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion",
+        "devin"
       ]
     },
     {
@@ -434,7 +541,34 @@
       "branch": "main",
       "path": "tooling/skills/web-extraction",
       "targets": [
-        "fleet-agents"
+        "fleet-agents",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion"
+      ]
+    },
+    {
+      "name": "codevetter-engineering",
+      "type": "git-track",
+      "url": "https://github.com/Codevetter/codevetter.git",
+      "branch": "main",
+      "path": "skills/codevetter-engineering",
+      "patch": "patches/codevetter-engineering-provider-policy.patch",
+      "targets": [
+        "agents",
+        "claude",
+        "codex",
+        "fleet-agents",
+        "fleet-claude",
+        "devin",
+        "cursor",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion",
+        "archive-email-manager-claude",
+        "archive-motion-claude",
+        "grok",
+        "gemini"
       ]
     },
     {
@@ -444,7 +578,20 @@
       "branch": "main",
       "path": "skills/codevetter-evaluate",
       "targets": [
-        "codex"
+        "agents",
+        "claude",
+        "codex",
+        "fleet-agents",
+        "fleet-claude",
+        "devin",
+        "cursor",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion",
+        "archive-email-manager-claude",
+        "archive-motion-claude",
+        "grok",
+        "gemini"
       ]
     },
     {
@@ -454,7 +601,20 @@
       "branch": "main",
       "path": "skills/codevetter-performance",
       "targets": [
-        "codex"
+        "agents",
+        "claude",
+        "codex",
+        "fleet-agents",
+        "fleet-claude",
+        "devin",
+        "cursor",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion",
+        "archive-email-manager-claude",
+        "archive-motion-claude",
+        "grok",
+        "gemini"
       ]
     },
     {
@@ -463,8 +623,22 @@
       "url": "https://github.com/Codevetter/codevetter.git",
       "branch": "main",
       "path": "skills/codevetter-review",
+      "patch": "patches/codevetter-review-provider-policy.patch",
       "targets": [
-        "codex"
+        "agents",
+        "claude",
+        "codex",
+        "fleet-agents",
+        "fleet-claude",
+        "devin",
+        "cursor",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion",
+        "archive-email-manager-claude",
+        "archive-motion-claude",
+        "grok",
+        "gemini"
       ]
     },
     {
@@ -474,29 +648,21 @@
       "branch": "main",
       "path": "skills/codevetter-testing",
       "targets": [
-        "codex"
-      ]
-    },
-    {
-      "name": "spacefast",
-      "type": "local",
-      "path": "skills/spacefast",
-      "targets": [
         "agents",
-        "codex"
-      ],
-      "note": "Installed 2026-09-22 by the spacefast npm CLI (0.5.x, built from the private spacefast/monorepo) with an owner-edited description. The public spacefast/plugins repo ships a different, MCP-tool-based skill; this HTTP-API version matches no commit there."
-    },
-    {
-      "name": "spacefast-account",
-      "type": "local",
-      "path": "skills/spacefast-account",
-      "targets": [
-        "agents",
+        "claude",
         "codex",
-        "devin"
-      ],
-      "note": "Machine-specific account notes; private."
+        "fleet-agents",
+        "fleet-claude",
+        "devin",
+        "cursor",
+        "openclaw",
+        "archive-email-manager",
+        "archive-motion",
+        "archive-email-manager-claude",
+        "archive-motion-claude",
+        "grok",
+        "gemini"
+      ]
     },
     {
       "name": "vaultwealth",
@@ -526,9 +692,11 @@
       "targets": [
         "agents",
         "claude",
-        "codex"
+        "codex",
+        "cursor"
       ],
-      "note": "Exception: ships only inside Cardboard.app (no public repo). Rebuilt from the app on every sync."
+      "note": "Exception: ships only inside Cardboard.app (no public repo). Rebuilt from the app on every sync.",
+      "codexExplicitOnly": true
     },
     {
       "name": "coast-cli-skill",
@@ -564,6 +732,263 @@
         "codex"
       ],
       "note": "Exception: installed and updated by the terminal-browser app."
+    },
+    {
+      "name": "github-actions-health",
+      "type": "git-pinned",
+      "url": "https://github.com/sass-maker/saas-maker.git",
+      "commit": "f20944e89625a1842d23931c0ea3810d0c0dc885",
+      "path": "tooling/skills/github-actions-health",
+      "targets": [
+        "fleet-agents"
+      ],
+      "ref": "agent/actions-health-20261022"
+    },
+    {
+      "name": "seo-audit",
+      "type": "git-pinned",
+      "url": "https://github.com/seo-skills/seo-audit-skill.git",
+      "commit": "fac4b75f2059b6d74bb05a865fe1b0ca5de3ba66",
+      "path": "skill",
+      "targets": [
+        "agents",
+        "claude"
+      ]
+    },
+    {
+      "name": "agentic-seo",
+      "type": "git-track",
+      "path": "tooling/skills/agentic-seo",
+      "targets": [
+        "agents",
+        "claude",
+        "codex"
+      ],
+      "note": "Fleet-authored growth workflow; canonical source is SaaS Maker tooling. Private product state remains in Site Health.",
+      "url": "https://github.com/sass-maker/saas-maker.git",
+      "branch": "main"
+    },
+    {
+      "name": "ai-listicle-outreach",
+      "type": "local",
+      "path": "skills/ai-listicle-outreach",
+      "targets": [
+        "agents",
+        "claude",
+        "codex"
+      ],
+      "note": "Owner-specific SEO workflow; private Git-backed skill. Shared Fleet authoring checkout was blocked by the workspace disk budget on 2026-10-23."
+    },
+    {
+      "name": "pstack",
+      "type": "git-pinned",
+      "url": "https://github.com/cursor/plugins.git",
+      "commit": "8b3326d99fd4b993cb33a24dad8af03175c642c5",
+      "path": "pstack",
+      "include": {
+        "SKILL.md": "pstack/skills/poteto-mode/SKILL.md",
+        "upstream": "pstack",
+        "LICENSE": "pstack/LICENSE"
+      },
+      "patch": "patches/pstack-codex.patch",
+      "targets": [
+        "agents",
+        "codex"
+      ],
+      "note": "PStack 0.15.30 by Lauren Tan (poteto). Codex adapter automatically selectable for substantial engineering tasks; bundled leaf skills stay explicit-only. Upstream text and MIT license preserved; no Cursor model rules or hooks installed.",
+      "codexExplicitOnly": true,
+      "codexImplicitRoot": true
+    },
+    {
+      "name": "anatomy",
+      "type": "git-pinned",
+      "url": "https://github.com/wheresryan22/anatomy.git",
+      "commit": "dbf697a527bbf7d358668e1557cb1e35ff725d46",
+      "path": ".",
+      "targets": [
+        "codex"
+      ]
+    },
+    {
+      "name": "seo-audit",
+      "id": "fleet-seo-audit",
+      "type": "git-track",
+      "url": "https://github.com/sass-maker/saas-maker.git",
+      "branch": "main",
+      "path": "tooling/skills/seo-audit",
+      "targets": [
+        "devin"
+      ],
+      "note": "Existing Devin technical SEO workflow; distinct from SEOmator seo-audit in the universal agent directory."
+    },
+    {
+      "name": "animate",
+      "type": "git-pinned",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "commit": "2d228630ba1446365f614a108cb8252f1feda202",
+      "path": "skills/animate",
+      "include": {
+        ".": "skills/animate",
+        "LICENSE": "LICENSE"
+      },
+      "targets": [
+        "agents",
+        "claude"
+      ],
+      "note": "Emil Kowalski, MIT. Selected specialist guidance; Fleet design-workflow remains the design entry point.",
+      "patch": "patches/emil-animate.patch"
+    },
+    {
+      "name": "animation-performance",
+      "type": "git-pinned",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "commit": "2d228630ba1446365f614a108cb8252f1feda202",
+      "path": "skills/animation-performance",
+      "include": {
+        ".": "skills/animation-performance",
+        "LICENSE": "LICENSE"
+      },
+      "targets": [
+        "agents",
+        "claude"
+      ],
+      "note": "Emil Kowalski, MIT. Selected specialist guidance; Fleet design-workflow remains the design entry point."
+    },
+    {
+      "name": "mobile-native",
+      "type": "git-pinned",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "commit": "2d228630ba1446365f614a108cb8252f1feda202",
+      "path": "skills/mobile-native",
+      "include": {
+        ".": "skills/mobile-native",
+        "LICENSE": "LICENSE"
+      },
+      "targets": [
+        "agents",
+        "claude"
+      ],
+      "note": "Emil Kowalski, MIT. Selected specialist guidance; Fleet design-workflow remains the design entry point."
+    },
+    {
+      "name": "code-video",
+      "type": "local",
+      "path": "skills/code-video",
+      "targets": [
+        "agents",
+        "claude",
+        "codex",
+        "cursor",
+        "devin",
+        "grok",
+        "openclaw"
+      ],
+      "note": "Combined code-rendered video skill (Clawd kit, Lemo-Opuscar, mg-styles-15, pdoom lyric sync, prompt libraries, archive.org). Vendored MIT parts keep their LICENSE; other sources are pinned in scripts/fetch.sh."
+    },
+    {
+      "name": "distributed-brand-search",
+      "type": "git-track",
+      "url": "https://github.com/sass-maker/saas-maker.git",
+      "branch": "main",
+      "path": "tooling/skills/distributed-brand-search",
+      "targets": [
+        "fleet-agents",
+        "openclaw"
+      ]
+    },
+    {
+      "name": "reverse-engineer-anything",
+      "type": "git-pinned",
+      "url": "https://github.com/morluto/rea.git",
+      "commit": "fc43e285eaae2155d32e2ca0ab5d2181a4e2f1b5",
+      "path": ".agents/skills/reverse-engineer-anything",
+      "targets": [
+        "agents",
+        "claude",
+        "codex",
+        "fleet-agents",
+        "fleet-claude",
+        "devin",
+        "cursor",
+        "openclaw",
+        "grok",
+        "gemini"
+      ]
+    },
+    {
+      "name": "game-design",
+      "type": "git-pinned",
+      "url": "https://github.com/mattstruble/skills.git",
+      "commit": "ec8c029b9a72f5ed36a683ffcedd046897418116",
+      "path": "game-design",
+      "targets": [
+        "codex"
+      ],
+      "include": {
+        ".": "game-design",
+        "LICENSE": "LICENSE"
+      },
+      "note": "MIT. Reviewed, pinned game-development guidance. Supplements existing project rules and CodeVetter verification policy; does not select an engine or change release authority."
+    },
+    {
+      "name": "level-design",
+      "type": "git-pinned",
+      "url": "https://github.com/mattstruble/skills.git",
+      "commit": "ec8c029b9a72f5ed36a683ffcedd046897418116",
+      "path": "level-design",
+      "targets": [
+        "codex"
+      ],
+      "include": {
+        ".": "level-design",
+        "LICENSE": "LICENSE"
+      },
+      "note": "MIT. Reviewed, pinned game-development guidance. Supplements existing project rules and CodeVetter verification policy; does not select an engine or change release authority."
+    },
+    {
+      "name": "design-action-combat",
+      "type": "git-pinned",
+      "url": "https://github.com/MengTo/Skills.git",
+      "commit": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "path": "agent-skills/game-development/design-action-combat",
+      "targets": [
+        "codex"
+      ],
+      "include": {
+        ".": "agent-skills/game-development/design-action-combat",
+        "LICENSE": "LICENSE"
+      },
+      "note": "MIT. Reviewed, pinned game-development guidance. Supplements existing project rules and CodeVetter verification policy; does not select an engine or change release authority."
+    },
+    {
+      "name": "tune-enemy-ai",
+      "type": "git-pinned",
+      "url": "https://github.com/MengTo/Skills.git",
+      "commit": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "path": "agent-skills/game-development/tune-enemy-ai",
+      "targets": [
+        "codex"
+      ],
+      "include": {
+        ".": "agent-skills/game-development/tune-enemy-ai",
+        "LICENSE": "LICENSE"
+      },
+      "note": "MIT. Reviewed, pinned game-development guidance. Supplements existing project rules and CodeVetter verification policy; does not select an engine or change release authority."
+    },
+    {
+      "name": "test-playable-web-games",
+      "type": "git-pinned",
+      "url": "https://github.com/MengTo/Skills.git",
+      "commit": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "path": "agent-skills/game-development/test-playable-web-games",
+      "targets": [
+        "codex"
+      ],
+      "include": {
+        ".": "agent-skills/game-development/test-playable-web-games",
+        "LICENSE": "LICENSE"
+      },
+      "note": "MIT. Reviewed, pinned game-development guidance. Supplements existing project rules and CodeVetter verification policy; does not select an engine or change release authority."
     }
   ]
 }
