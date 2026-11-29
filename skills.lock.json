@@ -297,6 +297,7 @@
       "url": "https://github.com/sass-maker/saas-maker.git",
       "branch": "main",
       "path": "tooling/skills/call-teammate",
+      "patch": "patches/call-teammate-models.patch",
       "targets": [
         "fleet-agents",
         "openclaw",
@@ -552,6 +553,7 @@
       "url": "https://github.com/Codevetter/codevetter.git",
       "branch": "main",
       "path": "skills/codevetter-engineering",
+      "patch": "patches/codevetter-engineering-provider-policy.patch",
       "targets": [
         "agents",
         "claude",
@@ -621,6 +623,7 @@
       "url": "https://github.com/Codevetter/codevetter.git",
       "branch": "main",
       "path": "skills/codevetter-review",
+      "patch": "patches/codevetter-review-provider-policy.patch",
       "targets": [
         "agents",
         "claude",
