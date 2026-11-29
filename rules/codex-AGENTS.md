@@ -13,9 +13,12 @@ repo `AGENTS.md` files add repo specifics. Backup of the previous version:
   approval. This includes implementation, tests, builds, signing, packaging,
   local installation, verification, migrations and necessary cleanup. Commit
   and push safe work (branch + PR where the repo requires it).
-- Ask the owner only before a public release. Publishing a production app or
-  deploying a production change counts as a release. Ask once for that release;
-  its approved preparation and verification do not need repeated approvals.
+- Small fixes and additive, backward-compatible changes within the owner's
+  stated scope have standing authorization for production release after
+  appropriate checks and rollback preparation. Do not ask for another approval.
+- Ask once before other public releases unless that release is already approved.
+  Publishing a production app or deploying a production change counts as a
+  release; approved preparation and verification need no repeated approvals.
 - Do not invent additional approval gates. Ask clarifying questions only when
   information needed to complete the requested work is missing.
 - Stay within the stated scope. When the owner narrows scope or says stop,
