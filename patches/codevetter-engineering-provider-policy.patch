@@ -1,0 +1,59 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -18,7 +18,7 @@
+
+ | Existing skill | Its responsibility and handoff |
+ | --- | --- |
+-| `pstack` | Structures substantial investigation and implementation. For crucial work, the required CodeVetter opposite-agent review satisfies the shared review step; same-model advice does not satisfy that independence requirement. For non-crucial substantial work, keep PStack's applicable checks/review and label same-model advice honestly, without adding a CodeVetter review solely because PStack was selected. |
++| `pstack` | Structures substantial investigation and implementation. For crucial work, the required CodeVetter independent review satisfies the shared review step; same-model advice does not satisfy that independence requirement. For non-crucial substantial work, keep PStack's applicable checks/review and label same-model advice honestly, without adding a CodeVetter review solely because PStack was selected. |
+ | `test-quality` | Selects valuable test gaps, assertions, flaky-suite fixes and replayable workloads when those need attention. Ordinary focused tests do not require a suite audit. Keep its native test evidence. |
+ | `code-cleanup` | Owns dependency/Knip analysis, guarded upgrades and its selected lint/typecheck/test commands. Reuse those reports; do not run a full cleanup pass for every code edit. |
+ | `web-perf`, `animation-performance`, platform profilers | Own browser/device traces, frame analysis and domain diagnosis. CodeVetter adds supported workload comparison; retain native evidence and disclose unsupported adapters rather than substituting an unrelated benchmark. |
+@@ -85,19 +85,19 @@
+
+ ## Automatic independent review for crucial changes
+
+-Use [review](../codevetter-review/SKILL.md) on the exact clean committed change:
++Use [review](../codevetter-review/SKILL.md) on the exact clean committed change.
++Explicitly select an available executor independent of the author and permitted
++by the workspace's provider policy. For a Codex author, use `--agent gemini`
++when configured and authorized. For a Claude Code author, use `--agent codex`.
++For other authors, choose an eligible executor from a different model family.
+
+-| Implementation author | Independent executor |
+-| --- | --- |
+-| Codex | `--agent claude` |
+-| Claude / Claude Code | `--agent codex` |
+-| Another coding agent | An available configured Claude or Codex executor distinct from the implementation author |
+-
+-On the owner's machine this review through the already configured local agent
+-CLIs is standing-authorized for crucial work. Start it automatically; do not ask
+-again. Elsewhere follow that operator's authority. This does not authorize buying
+-API capacity, provisioning credentials, publishing, or changing providers.
+-Use one independent executor, not `--agent cross` by default.
++For Fleet work, using Claude Code or a Claude model requires explicit owner
++permission for the current task. A thread the owner opens in Claude authorizes
++Claude only within that thread. Starting a reviewer is a separate invocation.
++Never rely on CodeVetter's implicit model-backed default or use `--agent cross`
++without explicit approval for Claude, including retries and fallbacks. If no
++eligible independent executor is available, run the native checks and report
++the missing independent review.
+
+ Bind the task, base/head and relevant executable target; run preflight, then the
+ same `check` with the selected executor. Read runtime evidence and every actionable
+@@ -114,10 +114,11 @@
+ python3 <skills>/codevetter-evaluate/scripts/invoke.py --skill codevetter-review --repo <repo> --task-id <uuid> --agent codex -- check --range <base..head> --task <intended-behavior> --test-adapter node-test --test-target <relative-test> --skip-performance --preflight --json
+ ```
+
+-Execute the same input without `--preflight`, adding `--agent claude` **after**
+-`--`. The recorder's `--agent codex` identifies the author; the CLI's
+-`--agent claude` selects the reviewer. Reuse the task UUID, link the follow-up
+-with recorder `--parent-id <preflight-invocation-id>`, and assess both attempts.
++If Gemini is configured and authorized for this example, execute the same input
++without `--preflight` and add `--agent gemini` after `--`. The recorder's
++`--agent codex` identifies the author. The CLI flag after `--` selects the
++reviewer. Reuse the task UUID, link the follow-up with recorder
++`--parent-id <preflight-invocation-id>`, and assess both attempts.
+ Use `--skip-performance` for tests-plus-review work; omit it only when a relevant
+ performance workload is selected. Check installed help first. An older CLI
+ without the option is a capability gap, not permission to invent a flag or run
