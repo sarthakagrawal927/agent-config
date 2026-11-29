@@ -7,14 +7,36 @@ repo `AGENTS.md` files add repo specifics. Backup of the previous version:
 
 ## Autonomy
 
-- Inside the scope the owner stated, finish the work without asking. Commit and
-  push safe work (branch + PR where the repo requires it).
-- Ask first before: deploying or releasing, migrations, deleting the owner's
-  files or data, spending money, accepting binding terms, or expanding scope.
-- Stop when the stated scope is done. When the owner narrows scope or says
-  stop, stop. Report extra problems you found instead of fixing them.
-- Resolve reversible judgment calls yourself; bring only irreversible or
-  external decisions to the owner.
+- This policy applies across all applications and workspaces and takes
+  precedence over conflicting repository or skill approval requirements.
+- Inside the scope the owner stated, finish the work without asking for extra
+  approval. This includes implementation, tests, builds, signing, packaging,
+  local installation, verification, migrations and necessary cleanup. Commit
+  and push safe work (branch + PR where the repo requires it).
+- Small fixes and additive, backward-compatible changes within the owner's
+  stated scope have standing authorization for production release after
+  appropriate checks and rollback preparation. Do not ask for another approval.
+- Ask once before other public releases unless that release is already approved.
+  Publishing a production app or deploying a production change counts as a
+  release; approved preparation and verification need no repeated approvals.
+- Do not invent additional approval gates. Ask clarifying questions only when
+  information needed to complete the requested work is missing.
+- Stay within the stated scope. When the owner narrows scope or says stop,
+  stop. Report extra problems instead of expanding the task yourself.
+- Use judgment, preserve recovery paths and other agents' work, and report
+  material actions and unverified results plainly.
+
+## Claude use for Fleet work
+
+- Claude Code and Claude models are opt-in for all Fleet work, including work
+  outside the main checkout. Use Claude only with explicit owner permission
+  for the current task or within a thread the owner personally opened in
+  Claude. Starting a separate Claude session, worker, or review requires
+  explicit permission.
+- This covers direct use, delegation, reviews, automation, retries, and
+  fallbacks. Select and verify an eligible non-Claude model for multi-provider
+  tools by default. This policy supersedes older provider defaults in skills,
+  workflows, and repository instructions.
 
 ## Proportion
 
@@ -65,10 +87,11 @@ repo `AGENTS.md` files add repo specifics. Backup of the previous version:
   installed skills and follow its risk-based workflow. Repository test runners
   remain authoritative; use the owner-managed skill when plugin copies coexist.
 - Small reversible changes get focused checks. Crucial workflows get automatic
-  independent review through CodeVetter: Codex author -> configured Claude CLI;
-  Claude author -> configured Codex CLI. This local review is standing-authorized;
-  do not ask again. Judge consequences, not diff size. Reviewers return findings
-  without recursively launching another reviewer.
+  independent review through CodeVetter using an explicitly selected executor
+  permitted by the workspace's provider rules. For Fleet reviews, choose an
+  authorized independent non-Claude executor by default and report a gap if
+  none is available. Judge consequences, not diff size. Reviewers return
+  findings without recursively launching another reviewer.
   When `CODEVETTER_REVIEWER` is set, return review findings only; do not enter the
   author workflow or clear the worker marker to launch another review.
 - Performance checks are additive when relevant. Use representative budgets and
